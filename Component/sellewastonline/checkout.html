@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Waste Management System</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2e7d32;
+            margin-bottom: 30px;
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-header p {
+            color: #666;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2e7d32;
+            outline: none;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 8px;
+        }
+        
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-option input, .checkbox-option input {
+            margin-right: 8px;
+        }
+        
+        .btn {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #1b5e20;
+        }
+        
+        .btn-secondary {
+            background-color: #757575;
+            margin-right: 10px;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #616161;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+        
+        .additional-fields {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed #ddd;
+        }
+        
+        .toggle-fields {
+            color: #2e7d32;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .toggle-fields:hover {
+            text-decoration: underline;
+        }
+        
+        .item-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .item-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .remove-item {
+            background-color: #d32f2f;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            width: 40px;
+            height: 40px;
+            align-self: flex-end;
+            cursor: pointer;
+        }
+        
+        .remove-item:hover {
+            background-color: #b71c1c;
+        }
+        
+        #addItem {
+            margin-bottom: 20px;
+        }
+        
+        .success-message {
+            display: none;
+            background-color: #dff0d8;
+            color: #3c763d;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .item-row {
+                flex-direction: column;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .btn-secondary {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>E-Waste Management System</h1>
+        
+        <div class="form-header">
+            <p>Fill out this form to schedule an e-waste collection or drop-off. Help us make the environment cleaner and safer.</p>
+        </div>
+        
+        <div class="success-message" id="successMessage">
+            Your e-waste submission has been received successfully! We'll contact you shortly.
+        </div>
+        
+        <form action="submit_form.php" method="post">
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="address">Address *</label>
+                <textarea id="address" name="address" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="collectionType">Collection Type *</label>
+                <select id="collectionType" name="collectionType" required>
+                    <option value="">-- Select an option --</option>
+                    <option value="pickup">Schedule a Pickup</option>
+                    <option value="dropoff">Drop-off at Center</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="preferredDate">Preferred Date *</label>
+                <input type="date" id="preferredDate" name="preferredDate" required>
+            </div>
+            
+            <div class="form-group">
+                <label>E-Waste Items *</label>
+                <div id="itemsContainer">
+                    <div class="item-row">
+                        <div class="form-group">
+                            <select name="itemType[]" class="item-type" required>
+                                <option value="">Select Item Type</option>
+                                <option value="computer">Computer/Laptop</option>
+                                <option value="monitor">Monitor</option>
+                                <option value="printer">Printer/Scanner</option>
+                                <option value="mobile">Mobile Phone</option>
+                                <option value="tv">Television</option>
+                                <option value="battery">Batteries</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="number" name="quantity[]" min="1" placeholder="Quantity" required>
+                        </div>
+                        <button type="button" class="remove-item" onclick="removeItem(this)" disabled>&times;</button>
+                    </div>
+                </div>
+                <button type="button" id="addItem" class="btn btn-secondary">+ Add Another Item</button>
+            </div>
+            
+            <div class="form-group">
+                <label>Do any items contain personal data? *</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="dataYes" name="containsData" value="yes" required>
+                        <label for="dataYes">Yes</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="dataNo" name="containsData" value="no">
+                        <label for="dataNo">No</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="dataUnsure" name="containsData" value="unsure">
+                        <label for="dataUnsure">Unsure</label>
+                    </div>
+                </div>
+            </div>
+            
+            <span class="toggle-fields" id="toggleAdditional">+ Add Additional Information</span>
+            
+            <div class="additional-fields" id="additionalFields">
+                <div class="form-group">
+                    <label for="businessName">Business/Organization Name (if applicable)</label>
+                    <input type="text" id="businessName" name="businessName">
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Special Instructions or Notes</label>
+                    <textarea id="notes" name="notes"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>How did you hear about us?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="sourceInternet" name="source[]" value="internet">
+                            <label for="sourceInternet">Internet Search</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="sourceSocial" name="source[]" value="social">
+                            <label for="sourceSocial">Social Media</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="sourceFriend" name="source[]" value="friend">
+                            <label for="sourceFriend">Friend/Family</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="sourceNews" name="source[]" value="news">
+                            <label for="sourceNews">News Article</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="sourceOther" name="source[]" value="other">
+                            <label for="sourceOther">Other</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="photo">Upload Photos of Items (optional)</label>
+                    <input type="file" id="photo" name="photo" multiple accept="image/*">
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="reset" class="btn btn-secondary">Reset Form</button>
+                <button type="submit" class="btn">Submit Request</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle additional fields
+            const toggleAdditional = document.getElementById('toggleAdditional');
+            const additionalFields = document.getElementById('additionalFields');
+            
+            toggleAdditional.addEventListener('click', function() {
+                if (additionalFields.style.display === 'block') {
+                    additionalFields.style.display = 'none';
+                    toggleAdditional.textContent = '+ Add Additional Information';
+                } else {
+                    additionalFields.style.display = 'block';
+                    toggleAdditional.textContent = '- Hide Additional Information';
+                }
+            });
+            
+            // Add item row
+            const addItemBtn = document.getElementById('addItem');
+            const itemsContainer = document.getElementById('itemsContainer');
+            
+            addItemBtn.addEventListener('click', function() {
+                const newItemRow = document.createElement('div');
+                newItemRow.className = 'item-row';
+                newItemRow.innerHTML = `
+                    <div class="form-group">
+                        <select name="itemType[]" class="item-type" required>
+                            <option value="">Select Item Type</option>
+                            <option value="computer">Computer/Laptop</option>
+                            <option value="monitor">Monitor</option>
+                            <option value="printer">Printer/Scanner</option>
+                            <option value="mobile">Mobile Phone</option>
+                            <option value="tv">Television</option>
+                            <option value="battery">Batteries</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" name="quantity[]" min="1" placeholder="Quantity" required>
+                    </div>
+                    <button type="button" class="remove-item" onclick="removeItem(this)">&times;</button>
+                `;
+                itemsContainer.appendChild(newItemRow);
+                
+                // Enable remove buttons for all rows except the first one
+                const removeButtons = document.querySelectorAll('.remove-item');
+                if (removeButtons.length > 1) {
+                    removeButtons[0].disabled = false;
+                }
+            });
+            
+            // Form submission
+            const ewasteForm = document.getElementById('ewasteForm');
+            const successMessage = document.getElementById('successMessage');
+            
+            ewasteForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Here you would typically send the form data to a server
+                // For demonstration, we'll just show a success message
+                successMessage.style.display = 'block';
+                ewasteForm.reset();
+                window.scrollTo(0, 0);
+                
+                // Hide the success message after 5 seconds
+                setTimeout(function() {
+                    successMessage.style.display = 'none';
+                }, 5000);
+            });
+        });
+        
+        // Remove item row
+        function removeItem(button) {
+            const itemRow = button.closest('.item-row');
+            const itemsContainer = document.getElementById('itemsContainer');
+            const itemRows = itemsContainer.querySelectorAll('.item-row');
+            
+            if (itemRows.length > 1) {
+                itemRow.remove();
+                
+                // If only one row left, disable its remove button
+                if (itemsContainer.querySelectorAll('.item-row').length === 1) {
+                    itemsContainer.querySelector('.remove-item').disabled = true;
+                }
+            }
+        }
+    </script> 
+</body>
+</html>
